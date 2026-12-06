@@ -40,17 +40,34 @@
                 "url": "https://organicyuja.com/",
                 "logo": "https://organicyuja.com/images/brand_identity.png",
                 "description": "전남 고흥에서 17년간 유기농으로 재배한 유자를 원물 그대로 담은 에코 프리미엄 유자청 브랜드.",
+                "founder": {
+                    "@type": "Person",
+                    "name": "채수인"
+                },
                 "address": {
                     "@type": "PostalAddress",
-                    "streetAddress": "고흥로 540-32 (봉덕리) 2층",
+                    "streetAddress": "도덕면 고흥로 540-32 (봉덕리) 2층",
                     "addressLocality": "고흥군",
                     "addressRegion": "전라남도",
                     "addressCountry": "KR"
                 },
                 "telephone": "+82-10-8842-9670",
-                "email": "tndls669@naver.com",
+                "email": "tndls669@gmail.com",
                 "taxID": "215-95-18845",
+                "identifier": [
+                    {
+                        "@type": "PropertyValue",
+                        "name": "사업자등록번호",
+                        "value": "215-95-18845"
+                    },
+                    {
+                        "@type": "PropertyValue",
+                        "name": "통신판매업신고번호",
+                        "value": "2024-전남 고흥-0106"
+                    }
+                ],
                 "sameAs": [
+                    "https://smartstore.naver.com/organicyuja",
                     "https://www.instagram.com/soonsoo.yuza/",
                     "https://brunch.co.kr/@d7f781c9d8f9415"
                 ]
@@ -59,9 +76,13 @@
                 "@type": "Product",
                 "@id": "https://organicyuja.com/#product-lemoncello",
                 "name": "순수유자 레몬첼로 홈카페 에이드 키트",
-                "description": "500g 유자청 + 스페인산 유기농 NFC 레몬즙 부스터 증정. 시즌 한정 에이드 키트.",
+                "description": "500g + 레몬즙 증정",
+                "size": "500g",
                 "image": "https://organicyuja.com/images/product_lemoncello.png",
-                "brand": { "@type": "Brand", "name": "순수유자" },
+                "brand": {
+                    "@type": "Brand",
+                    "name": "순수유자"
+                },
                 "offers": {
                     "@type": "Offer",
                     "url": "https://organicyuja.com/#product-shop",
@@ -74,9 +95,12 @@
                 "@type": "Product",
                 "@id": "https://organicyuja.com/#product-original",
                 "name": "순수유자 디오가닉 오리지널",
-                "description": "유기농 유자 50%(전남 고흥산)로 담근 500g 유자청.",
+                "size": "500g",
                 "image": "https://organicyuja.com/images/product_original_v2.jpg",
-                "brand": { "@type": "Brand", "name": "순수유자" },
+                "brand": {
+                    "@type": "Brand",
+                    "name": "순수유자"
+                },
                 "offers": {
                     "@type": "Offer",
                     "url": "https://organicyuja.com/#product-shop",
@@ -89,9 +113,13 @@
                 "@type": "Product",
                 "@id": "https://organicyuja.com/#product-lowsugar",
                 "name": "순수유자 로우슈가",
-                "description": "유기농 유자 50%(전남 고흥산)와 알룰로오스로 담근 저당 500g 유자청.",
+                "description": "저당",
+                "size": "500g",
                 "image": "https://organicyuja.com/images/product_lowsugar_v2.jpg",
-                "brand": { "@type": "Brand", "name": "순수유자" },
+                "brand": {
+                    "@type": "Brand",
+                    "name": "순수유자"
+                },
                 "offers": {
                     "@type": "Offer",
                     "url": "https://organicyuja.com/#product-shop",
@@ -99,6 +127,80 @@
                     "price": "18000",
                     "availability": "https://schema.org/InStock"
                 }
+            },
+            {
+                "@type": "Product",
+                "@id": "https://organicyuja.com/#product-yuza-fruit",
+                "name": "유기농 유자 생과",
+                "description": "완숙 유자 · 청 담그기용 무세척 생과. 1월 중순까지 판매 · 12월 중순부터는 저장 유자",
+                "image": "https://organicyuja.com/images/product_yuza_ripe.jpg",
+                "brand": {
+                    "@type": "Brand",
+                    "name": "순수유자"
+                },
+                "offers": [
+                    {
+                        "@type": "Offer",
+                        "url": "https://organicyuja.com/#product-shop",
+                        "priceCurrency": "KRW",
+                        "price": "17000",
+                        "availability": "https://schema.org/InStock",
+                        "name": "1kg"
+                    },
+                    {
+                        "@type": "Offer",
+                        "url": "https://organicyuja.com/#product-shop",
+                        "priceCurrency": "KRW",
+                        "price": "42000",
+                        "availability": "https://schema.org/InStock",
+                        "name": "3kg"
+                    },
+                    {
+                        "@type": "Offer",
+                        "url": "https://organicyuja.com/#product-shop",
+                        "priceCurrency": "KRW",
+                        "price": "96000",
+                        "availability": "https://schema.org/InStock",
+                        "name": "8kg"
+                    }
+                ]
+            },
+            {
+                "@type": "Product",
+                "@id": "https://organicyuja.com/#product-cheongyuza-fruit",
+                "name": "유기농 청유자 생과",
+                "description": "덜 익은 풋유자 · 청 담그기용 무세척 생과",
+                "image": "https://organicyuja.com/images/product_cheongyuza_raw.png",
+                "brand": {
+                    "@type": "Brand",
+                    "name": "순수유자"
+                },
+                "offers": [
+                    {
+                        "@type": "Offer",
+                        "url": "https://organicyuja.com/#product-shop",
+                        "priceCurrency": "KRW",
+                        "price": "18000",
+                        "availability": "https://schema.org/OutOfStock",
+                        "name": "500g"
+                    },
+                    {
+                        "@type": "Offer",
+                        "url": "https://organicyuja.com/#product-shop",
+                        "priceCurrency": "KRW",
+                        "price": "29000",
+                        "availability": "https://schema.org/OutOfStock",
+                        "name": "1kg"
+                    },
+                    {
+                        "@type": "Offer",
+                        "url": "https://organicyuja.com/#product-shop",
+                        "priceCurrency": "KRW",
+                        "price": "76000",
+                        "availability": "https://schema.org/OutOfStock",
+                        "name": "3kg"
+                    }
+                ]
             },
             {
                 "@type": "FAQPage",
@@ -144,7 +246,7 @@
                 <a href="#product-shop" class="nav-link">구매하기</a>
                 <a href="#shipping-calendar" class="nav-link">캘린더</a>
                 <a href="#brand-identity" class="nav-link">이야기</a>
-                <a href="reviews.html" class="nav-link">후기</a>
+                <a href="/reviews" class="nav-link">후기</a>
                 <a href="#seasonal-solution" class="nav-link">스토리</a>
             </nav>
             <div class="header-actions">
@@ -162,7 +264,7 @@
             <a href="#product-shop" class="mobile-nav-link">구매하기</a>
             <a href="#shipping-calendar" class="mobile-nav-link">캘린더</a>
             <a href="#brand-identity" class="mobile-nav-link">이야기</a>
-            <a href="reviews.html" class="mobile-nav-link">후기</a>
+            <a href="/reviews" class="mobile-nav-link">후기</a>
             <a href="#seasonal-solution" class="mobile-nav-link">스토리</a>
         </nav>
     </header>
@@ -673,7 +775,7 @@
                             </div>
                             <div class="info-block">
                                 <h4>📞 고객센터 및 운영시간</h4>
-                                <p>대표번호: 010-8842-9670 | 이메일: tndls669@naver.com</p>
+                                <p>대표번호: 010-8842-9670 | 이메일: tndls669@gmail.com</p>
                                 <p>운영시간: 평일 09:00 ~ 18:00 (주말 및 공휴일 휴무) | 점심시간: 12:00 ~ 13:00</p>
                             </div>
                         </div>
@@ -818,7 +920,7 @@
                 <div class="detail-column">
                     <h4>CUSTOMER CARE</h4>
                     <p>고객센터: 010-8842-9670</p>
-                    <p>이메일: tndls669@naver.com</p>
+                    <p>이메일: tndls669@gmail.com</p>
                     <a href="https://www.instagram.com/soonsoo.yuza/" target="_blank" class="footer-link">인스타그램 ↗</a>
                     <a href="https://brunch.co.kr/@d7f781c9d8f9415" target="_blank" class="footer-link">작가 브런치 ↗</a>
                 </div>
@@ -827,7 +929,7 @@
         <div class="footer-bottom" style="flex-direction: column; align-items: flex-start; gap: 10px;">
             <p style="line-height: 1.6; color: #8C7E74;">
                 상호명: 순수유자 | 대표자: 채수인 | 개인정보관리책임자: 채수인<br>
-                소재지: 전남 고흥군 도덕면 고흥로 540-32 (봉덕리) 2층 | 대표자 이메일: tndls669@naver.com | 문의: 010-8842-9670<br>
+                소재지: 전남 고흥군 도덕면 고흥로 540-32 (봉덕리) 2층 | 대표자 이메일: tndls669@gmail.com | 문의: 010-8842-9670<br>
                 사업자등록번호: 215-95-18845 | 통신판매업신고번호: 2024-전남 고흥-0106
             </p>
             <p style="margin-top: 10px; width: 100%; display: flex; justify-content: space-between; color: #8C7E74;">

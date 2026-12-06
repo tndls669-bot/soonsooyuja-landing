@@ -134,7 +134,8 @@ def main(paths):
 
     p = ROOT / "reviews.html"
     src = p.read_text(encoding="utf-8")
-    src = replace_block(src, "SCHEMA", schema_html)
+    # 외부 플랫폼(스마트스토어) 후기를 자체 리뷰 마크업으로 올리면 검색엔진 정책 위험이 있어 구조화 데이터는 넣지 않는다(2026-12-06).
+    src = replace_block(src, "SCHEMA", "")
     src = replace_block(src, "SUMMARY", summary_html)
     src = replace_block(src, "LIST", "\n".join(cards))
     p.write_text(src, encoding="utf-8")
