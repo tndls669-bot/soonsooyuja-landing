@@ -132,7 +132,7 @@
                 "@type": "Product",
                 "@id": "https://organicyuja.com/#product-yuza-fruit",
                 "name": "유기농 유자 생과",
-                "description": "완숙 유자 · 청 담그기용 무세척 생과. 1월 중순까지 판매 · 12월 중순부터는 저장 유자",
+                "description": "완숙 유자 · 청 담그기용 무세척 생과",
                 "image": "https://organicyuja.com/images/product_yuza_ripe.jpg",
                 "brand": {
                     "@type": "Brand",
@@ -144,7 +144,7 @@
                         "url": "https://organicyuja.com/#product-shop",
                         "priceCurrency": "KRW",
                         "price": "17000",
-                        "availability": "https://schema.org/InStock",
+                        "availability": "https://schema.org/OutOfStock",
                         "name": "1kg"
                     },
                     {
@@ -152,7 +152,7 @@
                         "url": "https://organicyuja.com/#product-shop",
                         "priceCurrency": "KRW",
                         "price": "42000",
-                        "availability": "https://schema.org/InStock",
+                        "availability": "https://schema.org/OutOfStock",
                         "name": "3kg"
                     },
                     {
@@ -160,7 +160,7 @@
                         "url": "https://organicyuja.com/#product-shop",
                         "priceCurrency": "KRW",
                         "price": "96000",
-                        "availability": "https://schema.org/InStock",
+                        "availability": "https://schema.org/OutOfStock",
                         "name": "8kg"
                     }
                 ]
@@ -305,7 +305,7 @@
         </section>
 
         <!-- 시즌 안내: 유자 생과 판매 기간 (매년 날짜만 바꿈) -->
-        <section class="season-notice" id="season-notice" aria-label="유자 생과 시즌 안내">
+        <section class="season-notice" id="season-notice" aria-label="유자 생과 시즌 안내" hidden>
             <div class="season-notice-inner">
                 <div class="season-notice-head">
                     <span class="season-notice-label">2026 유자 생과 시즌</span>
@@ -431,37 +431,38 @@
                     <!-- 유자 생과 (Ripe Yuzu) -->
                     <div class="product-card fruit-product-card">
                         <div class="product-image-container">
-                            <span class="product-badge in-stock">판매중</span>
+                            <div class="soldout-overlay">
+                                <span class="soldout-tag">SOLD OUT</span>
+                            </div>
                             <img src="images/product_yuza_ripe.jpg" alt="수확한 고흥 유기농 완숙 유자" class="product-image" style="object-fit: cover;">
                         </div>
                         <div class="product-info">
                             <h3 class="product-name">유기농 유자 생과</h3>
                             <p class="product-volume">완숙 유자 · 청 담그기용 무세척 생과</p>
-                            <p class="product-season-note">1월 중순까지 판매 · 12월 중순부터는 저장 유자</p>
                             <div class="price-tier-list" role="radiogroup" aria-label="유기농 유자 생과 중량 선택">
                                 <label class="tier-row">
                                     <span class="tier-select-left">
-                                        <input type="radio" name="yuza-tier" value="1kg|17000" checked>
+                                        <input type="radio" name="yuza-tier" disabled value="1kg|17000">
                                         <span class="tier-weight">1kg</span>
                                     </span>
                                     <span class="tier-price">17,000원</span>
                                 </label>
                                 <label class="tier-row">
                                     <span class="tier-select-left">
-                                        <input type="radio" name="yuza-tier" value="3kg|42000">
+                                        <input type="radio" name="yuza-tier" disabled value="3kg|42000">
                                         <span class="tier-weight">3kg</span>
                                     </span>
                                     <span class="tier-price">42,000원</span>
                                 </label>
                                 <label class="tier-row">
                                     <span class="tier-select-left">
-                                        <input type="radio" name="yuza-tier" value="8kg|96000">
+                                        <input type="radio" name="yuza-tier" disabled value="8kg|96000">
                                         <span class="tier-weight">8kg</span>
                                     </span>
                                     <span class="tier-price">96,000원</span>
                                 </label>
                             </div>
-                            <button class="btn-buy" data-product-base="유기농 유자 생과 예약" data-tier-group="yuza-tier">구매하기</button>
+                            <button class="btn-buy is-disabled" disabled>품절</button>
                         </div>
                     </div>
                 </div>
