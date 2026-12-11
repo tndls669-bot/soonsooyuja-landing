@@ -123,8 +123,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // Orders placed directly on this site (bank transfer) get 10% off; Smartstore keeps list price
     const DIRECT_ORDER_DISCOUNT_RATE = 0.1;
 
+    // 유자청(오리지널·저당 섞어도) 2병 이상이면 병당 15,000원. 1병이면 다른 상품처럼 10% 할인.
+    const CHEONG_NAMES = ['순수유자 디오가닉 오리지널', '순수유자 로우슈가'];
+    const CHEONG_BULK_MIN = 2;
+    const CHEONG_BULK_PRICE = 15000;
+
+    function cheongCount() {
+        return cart.filter(i => CHEONG_NAMES.includes(i.name)).reduce((n, i) => n + i.qty, 0);
+    }
+
+    function cheongBulk() {
+        return cheongCount() >= CHEONG_BULK_MIN;
+    }
+
     function directOrderDiscount() {
-        return Math.round(cartTotal() * DIRECT_ORDER_DISCOUNT_RATE);
+        if (!cheongBulk()) return Math.round(cartTotal() * DIRECT_ORDER_DISCOUNT_RATE);
+        const cheongSum = cart.filter(i => CHEONG_NAMES.includes(i.name)).reduce((s, i) => s + i.price * i.qty, 0);
+        const rest = cartTotal() - cheongSum;
+        return (cheongSum - CHEONG_BULK_PRICE * cheongCount()) + Math.round(rest * DIRECT_ORDER_DISCOUNT_RATE);
+    }
+
+    function discountLabel() {
+        if (!cheongBulk()) return '홈페이지 직접 주문 10% 할인';
+        const hasOther = cart.some(i => !CHEONG_NAMES.includes(i.name));
+        return '유자청 2병 이상 병당 15,000원' + (hasOther ? ' · 그 외 10% 할인' : '');
     }
 
     function directOrderTotal() {
@@ -302,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const discountRow = document.createElement('div');
         discountRow.className = 'order-summary-item order-summary-discount';
-        discountRow.innerHTML = `<span>홈페이지 직접 주문 10% 할인</span><span>-${directOrderDiscount().toLocaleString()}원</span>`;
+        discountRow.innerHTML = `<span>${discountLabel()}</span><span>-${directOrderDiscount().toLocaleString()}원</span>`;
         orderSummaryList.appendChild(discountRow);
 
         const total = directOrderTotal();
@@ -341,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const buyerAddress = document.getElementById('buyer-address').value;
         const totalAmount = directOrderTotal();
         const productSummary = cart.map(item => `${item.name} x${item.qty}`).join(', ')
-            + ` [직접주문 10% 할인 적용: 정가 ${cartTotal().toLocaleString()}원 → ${totalAmount.toLocaleString()}원]`;
+            + ` [${discountLabel()} 적용: 정가 ${cartTotal().toLocaleString()}원 → ${totalAmount.toLocaleString()}원]`;
         const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
         const seasonAlertBox = document.getElementById('season-alert-consent');
         const seasonAlert = cartHasFreshYuja() && !!(seasonAlertBox && seasonAlertBox.checked);

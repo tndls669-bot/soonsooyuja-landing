@@ -121,7 +121,7 @@
         <p class="season">유자 생과는 품절되었습니다.</p>
 
         <h2><span class="step">1</span>상품 고르기</h2>
-        <p class="hint">택배비 포함 가격입니다. 이 페이지에서 주문하시면 10% 할인됩니다.</p>
+        <p class="hint">택배비 포함 가격입니다. 이 페이지에서 주문하시면 10% 할인됩니다.<br>유자청은 2병 이상이면 병당 15,000원입니다. (오리지널·저당 섞어도 됩니다)</p>
         <div id="items"></div>
 
         <h2><span class="step">2</span>받으실 분</h2>
@@ -135,7 +135,7 @@
         <div class="total-box">
             <div class="lines" id="lines">아직 고른 상품이 없습니다.</div>
             <div class="total-row"><span>상품 금액</span><span id="sum">0원</span></div>
-            <div class="total-row discount"><span>할인 10%</span><span id="disc">-0원</span></div>
+            <div class="total-row discount"><span id="disc-label">할인 10%</span><span id="disc">-0원</span></div>
             <div class="total-row final"><span>입금하실 금액</span><span id="total">0원</span></div>
         </div>
 
@@ -163,8 +163,8 @@
     // 가격·상품명은 메인(index.html) 상품과 같아야 한다. 메인 가격을 바꾸면 여기도 같이 바꿀 것.
     // 상품명은 배송 자동화(homepage_order_import.py)가 읽는 형식 그대로다.
     const ITEMS = [
-        { name: '순수유자 디오가닉 오리지널', label: '유자청 (오리지널) 500g', price: 18000, img: 'images/product_original_v2.jpg' },
-        { name: '순수유자 로우슈가', label: '저당 유자청 500g', price: 18000, img: 'images/product_lowsugar_v2.jpg' }
+        { name: '순수유자 디오가닉 오리지널', label: '유자청 (오리지널) 500g', price: 18000, img: 'images/product_original_v2.jpg', cheong: true },
+        { name: '순수유자 로우슈가', label: '저당 유자청 500g', price: 18000, img: 'images/product_lowsugar_v2.jpg', cheong: true }
     ];
     const DISCOUNT_RATE = 0.1;
     const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwY2hbsdbyYvzaStNvOGll596Lw07UjZBV6dRMojPUHK83oBiVK5NyG2sYmXVB3y2r0/exec';
@@ -193,8 +193,11 @@
 
     function totals() {
         const sum = ITEMS.reduce((s, it, i) => s + it.price * qty[i], 0);
-        const disc = Math.round(sum * DISCOUNT_RATE);
-        return { sum, disc, total: sum - disc };
+        // 유자청(오리지널·저당 섞어도) 2병 이상이면 병당 15,000원, 아니면 10% 할인
+        const cheong = ITEMS.reduce((n, it, i) => n + (it.cheong ? qty[i] : 0), 0);
+        const disc = cheong >= 2 ? sum - 15000 * cheong : Math.round(sum * DISCOUNT_RATE);
+        const label = cheong >= 2 ? '유자청 2병 이상 병당 15,000원' : '직접주문 10% 할인';
+        return { sum, disc, total: sum - disc, label };
     }
 
     function sync() {
@@ -204,6 +207,7 @@
         const t = totals();
         $('sum').textContent = won(t.sum);
         $('disc').textContent = '-' + won(t.disc);
+        $('disc-label').textContent = t.label;
         $('total').textContent = won(t.total);
     }
 
@@ -227,7 +231,7 @@
         btn.textContent = '주문 보내는 중…';
 
         const product = ITEMS.map((it, i) => qty[i] ? `${it.name} x${qty[i]}` : '').filter(Boolean).join(', ')
-            + ` [직접주문 10% 할인 적용: 정가 ${t.sum.toLocaleString()}원 → ${t.total.toLocaleString()}원] [큰글씨 주문]`;
+            + ` [${t.label} 적용: 정가 ${t.sum.toLocaleString()}원 → ${t.total.toLocaleString()}원] [큰글씨 주문]`;
 
         fetch(ENDPOINT, {
             method: 'POST',
